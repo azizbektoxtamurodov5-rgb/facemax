@@ -7,11 +7,17 @@
     "preview": {
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_DOMAIN": "0b967f29-1c2e-4aee-9fd9-a7a782200995-00-1cdj8lz8bpngi.sisko.replit.dev"
       }
     },
     "production": {
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_DOMAIN": "0b967f29-1c2e-4aee-9fd9-a7a782200995-00-1cdj8lz8bpngi.sisko.replit.dev"
       }
     }
   },

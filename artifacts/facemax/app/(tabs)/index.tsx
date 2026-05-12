@@ -95,11 +95,22 @@ export default function HomeScreen() {
       });
 
       if (!response.ok) {
-        const err = (await response.json()) as { error: string };
-        throw new Error(err.error ?? "Tahlil amalga oshmadi");
+        const text = await response.text();
+        let errMsg = "Tahlil amalga oshmadi";
+        try {
+          const err = JSON.parse(text) as { error: string };
+          errMsg = err.error ?? errMsg;
+        } catch {}
+        throw new Error(errMsg);
       }
 
-      const result = await response.json();
+      const text = await response.text();
+      let result: unknown;
+      try {
+        result = JSON.parse(text);
+      } catch {
+        throw new Error("Server javobi noto'g'ri formatda");
+      }
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
       router.push({
