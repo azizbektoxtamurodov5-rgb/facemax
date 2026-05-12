@@ -8,10 +8,10 @@
       "android": {
         "buildType": "apk"
       },
-      "config": "app.json",
       "env": {
         "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
-      }
+      },
+      "prebuildCommand": "cd artifacts/facemax && npx expo install --check"
     },
     "production": {
       "android": {
