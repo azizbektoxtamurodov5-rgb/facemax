@@ -12,6 +12,7 @@
   },
   "private": true,
   "devDependencies": {
+    "expo": "~54.0.27",
     "typescript": "~5.9.2",
     "prettier": "^3.8.1"
   }
