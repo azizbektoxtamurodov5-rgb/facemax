@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "167e8003-c5df-4930-ac79-92abe94d5c77"
+      }
+    },
+    "android": {
+      "package": "com.azizcek.emfghost"
+    }
+  }
+}
