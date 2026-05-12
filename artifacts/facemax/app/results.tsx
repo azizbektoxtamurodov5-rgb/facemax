@@ -53,17 +53,16 @@ function getScoreColor(
   return colors.scoreRed;
 }
 
-function ScoreBar({
-  score,
-  color,
-}: {
-  score: number;
-  color: string;
-}) {
+function ScoreBar({ score, color }: { score: number; color: string }) {
   const percent = (score / 10) * 100;
   return (
     <View style={styles.barContainer}>
-      <View style={[styles.barFill, { width: `${percent}%` as any, backgroundColor: color }]} />
+      <View
+        style={[
+          styles.barFill,
+          { width: `${percent}%` as any, backgroundColor: color },
+        ]}
+      />
     </View>
   );
 }
@@ -84,17 +83,22 @@ function FeatureCard({
   return (
     <Animated.View
       entering={FadeInDown.delay(delay).springify()}
-      style={[styles.featureCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+      style={[
+        styles.featureCard,
+        { backgroundColor: colors.card, borderColor: colors.border },
+      ]}
     >
       <View style={styles.featureCardHeader}>
-        <Feather name={meta.icon as any} size={14} color={colors.mutedForeground} />
+        <Feather
+          name={meta.icon as any}
+          size={14}
+          color={colors.mutedForeground}
+        />
         <Text style={[styles.featureLabel, { color: colors.mutedForeground }]}>
           {meta.label}
         </Text>
       </View>
-      <Text style={[styles.featureScore, { color }]}>
-        {score.toFixed(1)}
-      </Text>
+      <Text style={[styles.featureScore, { color }]}>{score.toFixed(1)}</Text>
       <ScoreBar score={score} color={color} />
     </Animated.View>
   );
@@ -129,10 +133,19 @@ export default function ResultsScreen() {
         ]}
       >
         {/* Header */}
-        <Animated.View entering={FadeInUp.delay(0).springify()} style={styles.header}>
+        <Animated.View
+          entering={FadeInUp.delay(0).springify()}
+          style={styles.header}
+        >
           <TouchableOpacity
             onPress={() => router.back()}
-            style={[styles.backBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            style={[
+              styles.backBtn,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
           >
             <Feather name="arrow-left" size={20} color={colors.foreground} />
           </TouchableOpacity>
@@ -145,27 +158,54 @@ export default function ResultsScreen() {
         {/* Overall Score Card */}
         <Animated.View
           entering={FadeInDown.delay(100).springify()}
-          style={[styles.overallCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+          style={[
+            styles.overallCard,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
         >
-          {/* Photo + Rating Row */}
+          {/* Photo left + Score right */}
           <View style={styles.overallTop}>
-            {imageUri ? (
-              <Image
-                source={{ uri: imageUri }}
-                style={styles.thumbnail}
-                contentFit="cover"
-              />
-            ) : (
-              <View style={[styles.thumbnail, { backgroundColor: colors.surface }]} />
-            )}
+            {/* Photo */}
+            <View style={styles.photoWrap}>
+              {imageUri ? (
+                <Image
+                  source={{ uri: imageUri }}
+                  style={styles.thumbnail}
+                  contentFit="cover"
+                  cachePolicy="memory"
+                />
+              ) : (
+                <View
+                  style={[
+                    styles.thumbnail,
+                    { backgroundColor: colors.surface },
+                  ]}
+                >
+                  <Feather
+                    name="user"
+                    size={32}
+                    color={colors.mutedForeground}
+                  />
+                </View>
+              )}
+            </View>
+
+            {/* Score info */}
             <View style={styles.overallInfo}>
-              <Text style={[styles.ratingLabel, { color: colors.primary }]}>
+              <Text
+                style={[styles.ratingLabel, { color: colors.primary }]}
+              >
                 {result.rating}
               </Text>
               <Text style={[styles.overallScore, { color: overallColor }]}>
                 {result.overall.toFixed(1)}
               </Text>
-              <Text style={[styles.overallSubtitle, { color: colors.mutedForeground }]}>
+              <Text
+                style={[
+                  styles.overallSubtitle,
+                  { color: colors.mutedForeground },
+                ]}
+              >
                 Umumiy Ball
               </Text>
             </View>
@@ -173,7 +213,12 @@ export default function ResultsScreen() {
 
           {/* Symmetry bar */}
           <View style={styles.symmetryRow}>
-            <Text style={[styles.symmetryLabel, { color: colors.mutedForeground }]}>
+            <Text
+              style={[
+                styles.symmetryLabel,
+                { color: colors.mutedForeground },
+              ]}
+            >
               Simmetriya
             </Text>
             <View style={styles.symmetryBarWrap}>
@@ -182,12 +227,22 @@ export default function ResultsScreen() {
                   styles.symmetryBarFill,
                   {
                     width: `${result.symmetry}%` as any,
-                    backgroundColor: getScoreColor(result.symmetry / 10, colors),
+                    backgroundColor: getScoreColor(
+                      result.symmetry / 10,
+                      colors
+                    ),
                   },
                 ]}
               />
             </View>
-            <Text style={[styles.symmetryPct, { color: getScoreColor(result.symmetry / 10, colors) }]}>
+            <Text
+              style={[
+                styles.symmetryPct,
+                {
+                  color: getScoreColor(result.symmetry / 10, colors),
+                },
+              ]}
+            >
               {result.symmetry}%
             </Text>
           </View>
@@ -250,31 +305,38 @@ const styles = StyleSheet.create({
   overallTop: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
+    gap: 20,
     marginBottom: 20,
   },
-  thumbnail: {
-    width: 80,
-    height: 80,
+  photoWrap: {
     borderRadius: 16,
+    overflow: "hidden",
+  },
+  thumbnail: {
+    width: 90,
+    height: 110,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
   },
   overallInfo: {
     flex: 1,
+    justifyContent: "center",
   },
   ratingLabel: {
     fontSize: 13,
     fontFamily: "Inter_600SemiBold",
-    letterSpacing: 0.5,
+    letterSpacing: 1,
     textTransform: "uppercase",
     marginBottom: 2,
   },
   overallScore: {
-    fontSize: 52,
+    fontSize: 56,
     fontFamily: "Inter_700Bold",
-    lineHeight: 58,
+    lineHeight: 62,
   },
   overallSubtitle: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: "Inter_400Regular",
     marginTop: 2,
   },
