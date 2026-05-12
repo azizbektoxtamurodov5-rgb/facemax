@@ -6,4 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./analyzeFaceRequest";
+export * from "./errorResponse";
+export * from "./faceAnalysisResult";
 export * from "./healthStatus";

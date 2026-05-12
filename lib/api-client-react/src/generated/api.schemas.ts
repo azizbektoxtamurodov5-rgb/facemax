@@ -8,3 +8,35 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface AnalyzeFaceRequest {
+  /** Base64 encoded image data */
+  imageBase64: string;
+  /** Image MIME type (e.g. image/jpeg, image/png) */
+  mimeType: string;
+}
+
+export interface FaceAnalysisResult {
+  /** Jawline score 1-10 */
+  jawline: number;
+  /** Eyebrows score 1-10 */
+  eyebrows: number;
+  /** Eyes score 1-10 */
+  eyes: number;
+  /** Nose score 1-10 */
+  nose: number;
+  /** Lips score 1-10 */
+  lips: number;
+  /** Hair score 1-10 */
+  hair: number;
+  /** Overall beauty score 1-10 */
+  overall: number;
+  /** Face symmetry percentage 0-100 */
+  symmetry: number;
+  /** Overall rating label (e.g. Ajoyib, Yaxshi, O'rtacha) */
+  rating: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

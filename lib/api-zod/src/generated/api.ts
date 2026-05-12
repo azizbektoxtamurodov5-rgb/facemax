@@ -14,3 +14,28 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Analyzes facial features using AI and returns scores
+ * @summary Analyze face from image
+ */
+export const AnalyzeFaceBody = zod.object({
+  imageBase64: zod.string().describe("Base64 encoded image data"),
+  mimeType: zod
+    .string()
+    .describe("Image MIME type (e.g. image\/jpeg, image\/png)"),
+});
+
+export const AnalyzeFaceResponse = zod.object({
+  jawline: zod.number().describe("Jawline score 1-10"),
+  eyebrows: zod.number().describe("Eyebrows score 1-10"),
+  eyes: zod.number().describe("Eyes score 1-10"),
+  nose: zod.number().describe("Nose score 1-10"),
+  lips: zod.number().describe("Lips score 1-10"),
+  hair: zod.number().describe("Hair score 1-10"),
+  overall: zod.number().describe("Overall beauty score 1-10"),
+  symmetry: zod.number().describe("Face symmetry percentage 0-100"),
+  rating: zod
+    .string()
+    .describe("Overall rating label (e.g. Ajoyib, Yaxshi, O'rtacha)"),
+});

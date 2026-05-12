@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kBZtvZ2DZK9ZtNG-cC9jJ"
+uri = "file://artifacts/facemax/assets/images/icon.png"
+type = "image"
+title = "facemax app icon"

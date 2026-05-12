@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: face
+    description: Face analysis operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /analyze-face:
+    post:
+      operationId: analyzeFace
+      tags: [face]
+      summary: Analyze face from image
+      description: Analyzes facial features using AI and returns scores
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeFaceRequest"
+      responses:
+        "200":
+          description: Face analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FaceAnalysisResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,62 @@ components:
           type: string
       required:
         - status
-
+    AnalyzeFaceRequest:
+      type: object
+      properties:
+        imageBase64:
+          type: string
+          description: Base64 encoded image data
+        mimeType:
+          type: string
+          description: Image MIME type (e.g. image/jpeg, image/png)
+      required:
+        - imageBase64
+        - mimeType
+    FaceAnalysisResult:
+      type: object
+      properties:
+        jawline:
+          type: number
+          description: Jawline score 1-10
+        eyebrows:
+          type: number
+          description: Eyebrows score 1-10
+        eyes:
+          type: number
+          description: Eyes score 1-10
+        nose:
+          type: number
+          description: Nose score 1-10
+        lips:
+          type: number
+          description: Lips score 1-10
+        hair:
+          type: number
+          description: Hair score 1-10
+        overall:
+          type: number
+          description: Overall beauty score 1-10
+        symmetry:
+          type: number
+          description: Face symmetry percentage 0-100
+        rating:
+          type: string
+          description: Overall rating label (e.g. Ajoyib, Yaxshi, O'rtacha)
+      required:
+        - jawline
+        - eyebrows
+        - eyes
+        - nose
+        - lips
+        - hair
+        - overall
+        - symmetry
+        - rating
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
