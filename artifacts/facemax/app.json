@@ -40,6 +40,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "037ce5de-25c3-48e5-abaa-5bee2ef30167"
+      }
+    },
+    "owner": "tukhtamurodov.15"
   }
 }
