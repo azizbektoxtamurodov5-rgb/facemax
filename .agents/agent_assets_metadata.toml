@@ -11,3 +11,9 @@ id = "UQ9IyBn5JBYey40f6jTZ6"
 uri = "file://facemax-project.zip"
 type = "unspecified"
 title = "FACEMAX Loyihasi (ZIP)"
+
+[[outputs]]
+id = "o-alMyuyChxPQcX3O0K9S"
+uri = "file://facemax-source.zip"
+type = "unspecified"
+title = "FACEMAX - Manba kodlar (0.8 MB)"
