@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "kBZtvZ2DZK9ZtNG-cC9jJ"
 uri = "file://artifacts/facemax/assets/images/icon.png"
 type = "image"
 title = "facemax app icon"
+
+[[outputs]]
+id = "UQ9IyBn5JBYey40f6jTZ6"
+uri = "file://facemax-project.zip"
+type = "unspecified"
+title = "FACEMAX Loyihasi (ZIP)"
