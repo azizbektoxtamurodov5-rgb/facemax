@@ -5,19 +5,15 @@
   },
   "build": {
     "preview": {
+      "environment": "preview",
       "android": {
         "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_DOMAIN": "the-tracker--onep6809.replit.app"
       }
     },
     "production": {
+      "environment": "production",
       "android": {
         "buildType": "apk"
-      },
-      "env": {
-        "EXPO_PUBLIC_DOMAIN": "the-tracker--onep6809.replit.app"
       }
     }
   },

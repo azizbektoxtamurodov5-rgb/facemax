@@ -25,6 +25,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { analyzeFace as analyzeGeminiFace } from "@/lib/gemini";
 import { useColors } from "@/hooks/useColors";
 
 const { width, height } = Dimensions.get("window");
@@ -85,32 +86,7 @@ export default function HomeScreen() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 
     try {
-      const domain = process.env.EXPO_PUBLIC_DOMAIN;
-      const baseUrl = domain ? `https://${domain}` : "";
-
-      const response = await fetch(`${baseUrl}/api/analyze-face`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageBase64: base64, mimeType }),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        let errMsg = "Tahlil amalga oshmadi";
-        try {
-          const err = JSON.parse(text) as { error: string };
-          errMsg = err.error ?? errMsg;
-        } catch {}
-        throw new Error(errMsg);
-      }
-
-      const text = await response.text();
-      let result: unknown;
-      try {
-        result = JSON.parse(text);
-      } catch {
-        throw new Error("Server javobi noto'g'ri formatda");
-      }
+      const result = await analyzeGeminiFace(base64, mimeType);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
       router.push({
